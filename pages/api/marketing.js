@@ -24,6 +24,9 @@ export default async function handler(req, res) {
 
     if (data.error) {
       console.error("Gemini error:", data.error);
+      const code = data.error.code;
+      if (code === 429) return res.status(429).json({ error: "rate_limit", message: "Too many requests — please wait a few seconds and try again." });
+      if (code === 401 || code === 403) return res.status(401).json({ error: "auth", message: "API key invalid." });
       return res.status(500).json({ error: data.error.message });
     }
 

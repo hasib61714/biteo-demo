@@ -157,6 +157,11 @@ export default function BiteoDemo() {
         body: JSON.stringify({ messages: newHistory, system: BOT_SYSTEM }),
       });
       const data = await res.json();
+      if (res.status === 429) {
+        setMsgs([...newMsgs, { role: "bot", content: "⏳ Too many messages — please wait a few seconds and try again.", time: new Date() }]);
+        setTyping(false);
+        return;
+      }
       const full = data.text || "Sorry, something went wrong. Please try again.";
 
       let display = full, orderData = null;
